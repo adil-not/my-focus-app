@@ -181,7 +181,6 @@ if current_start_time > 0:
 
 clean_youtube_url = f"https://youtube.com{active_video['id']}"
 st.video(clean_youtube_url, start_time=current_start_time)
-
 st.write("---")
 
 # --- SAVE CONTROLS ---
