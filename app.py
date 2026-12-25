@@ -179,7 +179,9 @@ seconds = current_start_time % 60
 if current_start_time > 0:
     st.info(f"⏳ Resuming video from **{minutes}m {seconds}s**")
 
-st.video(active_video["url"], start_time=current_start_time)
+clean_youtube_url = f"https://youtube.com{active_video['id']}"
+st.video(clean_youtube_url, start_time=current_start_time)
+
 st.write("---")
 
 # --- SAVE CONTROLS ---
