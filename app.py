@@ -12,7 +12,7 @@ GITHUB_TOKEN = st.secrets.get("GITHUB_TOKEN", "")
 REPO_NAME = st.secrets.get("REPO_NAME", "")
 
 def get_video_id(url):
-    match = re.search(r'(?:v=|\/embed\/|\/1\/|\/v\/|https:\/\/youtu\.be\/)([^"&?\/\s]{11})', url)
+    match = re.search(r'(?:v=|\/embed\/|\/1\/|\/v\/|youtu\.be\/)([a-zA-Z0-9_-]{11})', url)
     return match.group(1) if match else None
 
 def load_data_from_cloud():
@@ -30,12 +30,11 @@ def load_data_from_cloud():
         except:
             raw_data = {}
 
-    # Upgrade old single-playlist data into the new multi-playlist format automatically
-    if "playlists" not in raw_data:
+    if "playlists" not in raw_data or not raw_data["playlists"]:
         default_urls = []
         if os.path.exists("playlist.txt"):
             with open("playlist.txt", "r") as f:
-                default_urls = [line.strip() for line in f if line.strip()]
+                default_urls = [line.strip() for line in f if get_video_id(line.strip())]
         if not default_urls:
             default_urls = ["https://youtube.com"]
             
@@ -84,7 +83,7 @@ app_data = load_data_from_cloud()
 playlists = app_data["playlists"]
 progress_data = app_data["progress"]
 
-# --- SIDEBAR: COURSE SWITCHER & CREATOR ---
+# --- SIDEBAR: COURSE SWITCHER & MANAGER ---
 st.sidebar.header("📚 Select Your Course")
 playlist_names = list(playlists.keys())
 
@@ -97,13 +96,12 @@ selected_playlist = st.sidebar.selectbox(
     index=playlist_names.index(st.session_state.selected_playlist)
 )
 
-# Reset video index to 0 if the user switches to a different course
 if selected_playlist != st.session_state.selected_playlist:
     st.session_state.selected_playlist = selected_playlist
     st.session_state.current_index = 0
     st.rerun()
 
-# Dropdown menu inside sidebar to add a brand new playlist anytime
+# Create New Playlist
 with st.sidebar.expander("➕ Create New Playlist"):
     new_name = st.text_input("Course Name (e.g., Chemistry)")
     new_links = st.text_area("YouTube Links (one per line)")
@@ -115,14 +113,13 @@ with st.sidebar.expander("➕ Create New Playlist"):
                 if save_data_to_cloud(app_data):
                     st.session_state.selected_playlist = new_name
                     st.session_state.current_index = 0
-                    st.success(f"Added {new_name}!")
                     st.rerun()
             else:
                 st.error("No valid YouTube links found.")
         else:
-            st.warning("Please enter both a name and at least one link.")
+            st.warning("Enter both a name and at least one link.")
 
-# Dropdown menu to add more videos to the currently selected playlist
+# Add Videos to Current Course
 with st.sidebar.expander("📝 Add Videos to Current Course"):
     more_links = st.text_area("Paste extra links (one per line)", key="add_more")
     if st.button("Add Videos"):
@@ -130,7 +127,17 @@ with st.sidebar.expander("📝 Add Videos to Current Course"):
         if urls:
             app_data["playlists"][selected_playlist].extend(urls)
             if save_data_to_cloud(app_data):
-                st.success("Videos added!")
+                st.rerun()
+
+# Delete Current Course (only shown if you have more than 1 playlist)
+if len(playlist_names) > 1:
+    with st.sidebar.expander("🗑️ Delete Current Course"):
+        st.warning(f"Delete **{selected_playlist}** permanently?")
+        if st.button("Confirm Delete Course", type="primary"):
+            del app_data["playlists"][selected_playlist]
+            if save_data_to_cloud(app_data):
+                st.session_state.selected_playlist = list(app_data["playlists"].keys())[0]
+                st.session_state.current_index = 0
                 st.rerun()
 
 st.sidebar.write("---")
@@ -138,14 +145,18 @@ st.sidebar.write("---")
 # --- PROCESS CURRENT PLAYLIST VIDEOS ---
 current_urls = playlists[selected_playlist]
 videos = []
-for url in current_urls:
+for idx, url in enumerate(current_urls):
     v_id = get_video_id(url)
     if v_id:
-        videos.append({"url": url, "id": v_id})
+        videos.append({"url": url, "id": v_id, "orig_idx": idx})
         if v_id not in progress_data:
             progress_data[v_id] = {"completed": False, "saved_seconds": 0}
 
 st.title(f"🎯 {selected_playlist}")
+
+if not videos:
+    st.info("This course has no valid videos yet. Add some links using **📝 Add Videos to Current Course** in the sidebar!")
+    st.stop()
 
 # --- SIDEBAR VIDEO LIST & PROGRESS ---
 st.sidebar.header("📋 Video List")
@@ -157,10 +168,7 @@ st.sidebar.write(f"**Course Progress: {completed_videos}/{total_videos}**")
 st.sidebar.progress(completion_rate)
 st.sidebar.write("---")
 
-if "current_index" not in st.session_state:
-    st.session_state.current_index = 0
-
-if st.session_state.current_index >= len(videos):
+if "current_index" not in st.session_state or st.session_state.current_index >= len(videos):
     st.session_state.current_index = 0
 
 for i, video in enumerate(videos):
@@ -179,8 +187,10 @@ seconds = current_start_time % 60
 if current_start_time > 0:
     st.info(f"⏳ Resuming video from **{minutes}m {seconds}s**")
 
-clean_youtube_url = f"https://youtube.com{active_video['id']}"
+# FIXED: Standard YouTube watch URL format so the video always loads
+clean_youtube_url = f"https://www.youtube.com/watch?v={active_video['id']}"
 st.video(clean_youtube_url, start_time=current_start_time)
+
 st.write("---")
 
 # --- SAVE CONTROLS ---
@@ -201,10 +211,22 @@ with col3:
             st.rerun()
 
 st.write("---")
-is_done = video_state["completed"]
-if st.button("🎉 Mark Video as Completely Finished" if not is_done else "🔄 Reset Video to Uncompleted", type="primary"):
-    app_data["progress"][active_video["id"]]["completed"] = not is_done
-    if not is_done:
-        app_data["progress"][active_video["id"]]["saved_seconds"] = 0
-    if save_data_to_cloud(app_data):
-        st.rerun()
+
+# --- COMPLETE & DELETE VIDEO BUTTONS ---
+action_col1, action_col2 = st.columns([3, 1])
+
+with action_col1:
+    is_done = video_state["completed"]
+    if st.button("🎉 Mark Video as Completely Finished" if not is_done else "🔄 Reset Video to Uncompleted", type="primary", use_container_width=True):
+        app_data["progress"][active_video["id"]]["completed"] = not is_done
+        if not is_done:
+            app_data["progress"][active_video["id"]]["saved_seconds"] = 0
+        if save_data_to_cloud(app_data):
+            st.rerun()
+
+with action_col2:
+    if st.button("🗑️ Remove Video", use_container_width=True):
+        app_data["playlists"][selected_playlist].pop(active_video["orig_idx"])
+        if save_data_to_cloud(app_data):
+            st.session_state.current_index = max(0, st.session_state.current_index - 1)
+            st.rerun()
