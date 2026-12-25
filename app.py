@@ -6,53 +6,70 @@ from github import Github
 
 # Setup layout and styling
 st.set_page_config(page_title="Cloud Focus Tracker", layout="wide")
-st.title("🎯 My Cloud Focus Playlist")
 
 # --- GITHUB CLOUD STORAGE SETUP ---
 GITHUB_TOKEN = st.secrets.get("GITHUB_TOKEN", "")
 REPO_NAME = st.secrets.get("REPO_NAME", "")
 
-def load_progress_from_cloud():
+def get_video_id(url):
+    match = re.search(r'(?:v=|\/embed\/|\/1\/|\/v\/|https:\/\/youtu\.be\/)([^"&?\/\s]{11})', url)
+    return match.group(1) if match else None
+
+def load_data_from_cloud():
+    raw_data = {}
     if not GITHUB_TOKEN or not REPO_NAME:
         if os.path.exists("progress.json"):
             with open("progress.json", "r") as f:
-                return json.load(f)
-        return {}
-    
-    try:
-        g = Github(GITHUB_TOKEN)
-        repo = g.get_repo(REPO_NAME)
-        file_content = repo.get_contents("progress.json", ref="main")
-        return json.loads(file_content.decoded_content.decode())
-    except:
-        return {}
+                raw_data = json.load(f)
+    else:
+        try:
+            g = Github(GITHUB_TOKEN)
+            repo = g.get_repo(REPO_NAME)
+            file_content = repo.get_contents("progress.json", ref="main")
+            raw_data = json.loads(file_content.decoded_content.decode())
+        except:
+            raw_data = {}
 
-def save_progress_to_cloud(data):
-    # Always log locally first as a fallback
+    # Upgrade old single-playlist data into the new multi-playlist format automatically
+    if "playlists" not in raw_data:
+        default_urls = []
+        if os.path.exists("playlist.txt"):
+            with open("playlist.txt", "r") as f:
+                default_urls = [line.strip() for line in f if line.strip()]
+        if not default_urls:
+            default_urls = ["https://youtube.com"]
+            
+        old_progress = {k: v for k, v in raw_data.items() if isinstance(v, dict)}
+        raw_data = {
+            "playlists": {
+                "Course 1": default_urls
+            },
+            "progress": old_progress
+        }
+    return raw_data
+
+def save_data_to_cloud(data):
     with open("progress.json", "w") as f:
-        json.dump(data, f)
+        json.dump(data, f, indent=4)
         
     if GITHUB_TOKEN and REPO_NAME:
         try:
             g = Github(GITHUB_TOKEN)
             repo = g.get_repo(REPO_NAME)
             json_string = json.dumps(data, indent=4)
-            
             try:
-                # FIX: Explicitly fetch the file first to grab its mandatory tracking SHA key
                 contents = repo.get_contents("progress.json", ref="main")
                 repo.update_file(
                     path=contents.path, 
-                    message="Sync progress update", 
+                    message="Sync multi-playlist data", 
                     content=json_string, 
-                    sha=contents.sha, # Crucial verification key
+                    sha=contents.sha, 
                     branch="main"
                 )
             except Exception:
-                # If the file does not exist yet on GitHub, create it from scratch
                 repo.create_file(
                     path="progress.json", 
-                    message="Initialize progress data", 
+                    message="Initialize multi-playlist data", 
                     content=json_string, 
                     branch="main"
                 )
@@ -62,47 +79,94 @@ def save_progress_to_cloud(data):
             return False
     return True
 
-# --- PLAYLIST PROCESSING ---
-def get_video_id(url):
-    match = re.search(r'(?:v=|\/embed\/|\/1\/|\/v\/|https:\/\/youtu\.be\/)([^"&?\/\s]{11})', url)
-    return match.group(1) if match else None
+# Load all playlists and progress
+app_data = load_data_from_cloud()
+playlists = app_data["playlists"]
+progress_data = app_data["progress"]
 
-if not os.path.exists("playlist.txt") or os.path.getsize("playlist.txt") == 0:
-    with open("playlist.txt", "w") as f:
-        f.write("https://youtube.com\n")
+# --- SIDEBAR: COURSE SWITCHER & CREATOR ---
+st.sidebar.header("📚 Select Your Course")
+playlist_names = list(playlists.keys())
 
+if "selected_playlist" not in st.session_state or st.session_state.selected_playlist not in playlist_names:
+    st.session_state.selected_playlist = playlist_names[0]
+
+selected_playlist = st.sidebar.selectbox(
+    "Active Playlist", 
+    playlist_names, 
+    index=playlist_names.index(st.session_state.selected_playlist)
+)
+
+# Reset video index to 0 if the user switches to a different course
+if selected_playlist != st.session_state.selected_playlist:
+    st.session_state.selected_playlist = selected_playlist
+    st.session_state.current_index = 0
+    st.rerun()
+
+# Dropdown menu inside sidebar to add a brand new playlist anytime
+with st.sidebar.expander("➕ Create New Playlist"):
+    new_name = st.text_input("Course Name (e.g., Chemistry)")
+    new_links = st.text_area("YouTube Links (one per line)")
+    if st.button("Save New Course"):
+        if new_name and new_links:
+            urls = [line.strip() for line in new_links.split("\n") if get_video_id(line.strip())]
+            if urls:
+                app_data["playlists"][new_name] = urls
+                if save_data_to_cloud(app_data):
+                    st.session_state.selected_playlist = new_name
+                    st.session_state.current_index = 0
+                    st.success(f"Added {new_name}!")
+                    st.rerun()
+            else:
+                st.error("No valid YouTube links found.")
+        else:
+            st.warning("Please enter both a name and at least one link.")
+
+# Dropdown menu to add more videos to the currently selected playlist
+with st.sidebar.expander("📝 Add Videos to Current Course"):
+    more_links = st.text_area("Paste extra links (one per line)", key="add_more")
+    if st.button("Add Videos"):
+        urls = [line.strip() for line in more_links.split("\n") if get_video_id(line.strip())]
+        if urls:
+            app_data["playlists"][selected_playlist].extend(urls)
+            if save_data_to_cloud(app_data):
+                st.success("Videos added!")
+                st.rerun()
+
+st.sidebar.write("---")
+
+# --- PROCESS CURRENT PLAYLIST VIDEOS ---
+current_urls = playlists[selected_playlist]
 videos = []
-with open("playlist.txt", "r") as f:
-    for line in f:
-        url = line.strip()
-        if url:
-            v_id = get_video_id(url)
-            if v_id:
-                videos.append({"url": url, "id": v_id})
+for url in current_urls:
+    v_id = get_video_id(url)
+    if v_id:
+        videos.append({"url": url, "id": v_id})
+        if v_id not in progress_data:
+            progress_data[v_id] = {"completed": False, "saved_seconds": 0}
 
-progress_data = load_progress_from_cloud()
+st.title(f"🎯 {selected_playlist}")
 
-for v in videos:
-    if v["id"] not in progress_data:
-        progress_data[v["id"]] = {"completed": False, "saved_seconds": 0}
-
-# --- SIDEBAR INTERFACE ---
+# --- SIDEBAR VIDEO LIST & PROGRESS ---
 st.sidebar.header("📋 Video List")
 total_videos = len(videos)
 completed_videos = sum(1 for v in videos if progress_data[v["id"]]["completed"])
 completion_rate = completed_videos / total_videos if total_videos > 0 else 0
 
-st.sidebar.write(f"**Overall Progress: {completed_videos}/{total_videos}**")
+st.sidebar.write(f"**Course Progress: {completed_videos}/{total_videos}**")
 st.sidebar.progress(completion_rate)
 st.sidebar.write("---")
 
 if "current_index" not in st.session_state:
     st.session_state.current_index = 0
 
+if st.session_state.current_index >= len(videos):
+    st.session_state.current_index = 0
+
 for i, video in enumerate(videos):
     status = "✅" if progress_data[video["id"]]["completed"] else "⬜"
     button_label = f"▶️ {status} Video {i+1}" if i == st.session_state.current_index else f"{status} Video {i+1}"
-    if st.sidebar.button(button_label, key=f"btn_{video['id']}"):
+    if st.sidebar.button(button_label, key=f"btn_{selected_playlist}_{i}_{video['id']}"):
         st.session_state.current_index = i
 
 # --- MAIN FOCUS SCREEN ---
@@ -130,16 +194,16 @@ with col3:
     st.write(" ")
     if st.button("💾 Lock current time position", use_container_width=True):
         total_seconds = (input_minutes * 60) + input_seconds
-        progress_data[active_video["id"]]["saved_seconds"] = total_seconds
-        if save_progress_to_cloud(progress_data):
+        app_data["progress"][active_video["id"]]["saved_seconds"] = total_seconds
+        if save_data_to_cloud(app_data):
             st.toast("✅ Time saved directly to the cloud tracker!", icon="💾")
             st.rerun()
 
 st.write("---")
 is_done = video_state["completed"]
 if st.button("🎉 Mark Video as Completely Finished" if not is_done else "🔄 Reset Video to Uncompleted", type="primary"):
-    progress_data[active_video["id"]]["completed"] = not is_done
+    app_data["progress"][active_video["id"]]["completed"] = not is_done
     if not is_done:
-        progress_data[active_video["id"]]["saved_seconds"] = 0
-    if save_progress_to_cloud(progress_data):
+        app_data["progress"][active_video["id"]]["saved_seconds"] = 0
+    if save_data_to_cloud(app_data):
         st.rerun()
