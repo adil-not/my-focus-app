@@ -1,178 +1,273 @@
 {
-    "Ivt1izdDLiM": {
-        "completed": true,
-        "saved_seconds": 960
+    "playlists": {
+        "Course 1": [
+            "https://www.youtube.com/watch?v=Ivt1izdDLiM",
+            "https://www.youtube.com/watch?v=q5l-70I7c78",
+            "https://www.youtube.com/watch?v=9wDWFSBXeQk",
+            "https://www.youtube.com/watch?v=n6bjn6zUvFg",
+            "https://www.youtube.com/watch?v=hdTQ4SybNvU",
+            "https://www.youtube.com/watch?v=DNIsYMGxDbA",
+            "https://www.youtube.com/watch?v=1bi-RJxOGQA",
+            "https://www.youtube.com/watch?v=O4KKYFHc5SA",
+            "https://www.youtube.com/watch?v=X3U-76LsL3U",
+            "https://www.youtube.com/watch?v=azmncdG97Mw",
+            "https://www.youtube.com/watch?v=51uM4R5qc5E",
+            "https://www.youtube.com/watch?v=iSB9RDi4uIU",
+            "https://www.youtube.com/watch?v=HafIZaCXZbI",
+            "https://www.youtube.com/watch?v=itEaZjuQinY",
+            "https://www.youtube.com/watch?v=-KMrPpVlbPg",
+            "https://www.youtube.com/watch?v=knzFtrf-V-g",
+            "https://www.youtube.com/watch?v=cq2XjmhA_rE",
+            "https://www.youtube.com/watch?v=qHZWRuDmZv0",
+            "https://www.youtube.com/watch?v=nj9APT5TqZ0",
+            "https://www.youtube.com/watch?v=uNXTGXNcyk8",
+            "https://www.youtube.com/watch?v=zwcnV1a0AmQ",
+            "https://www.youtube.com/watch?v=k24MSOXVQCQ",
+            "https://www.youtube.com/watch?v=GkQLX8Ujo2w",
+            "https://www.youtube.com/watch?v=YArSPGGT_rI",
+            "https://www.youtube.com/watch?v=peMZ8vAK7jc",
+            "https://www.youtube.com/watch?v=T6o8qDrdUW4",
+            "https://www.youtube.com/watch?v=1ldUSS1EP3U",
+            "https://www.youtube.com/watch?v=SUVGB9gsHuY",
+            "https://www.youtube.com/watch?v=EVmyY6ivg1o",
+            "https://www.youtube.com/watch?v=luief3hRs_M",
+            "https://www.youtube.com/watch?v=JcZl5djHvLU",
+            "https://www.youtube.com/watch?v=FoNty1BD1IY",
+            "https://www.youtube.com/watch?v=Fvc_JkFYuyA",
+            "https://www.youtube.com/watch?v=Jd7Zw4rRHLE",
+            "https://www.youtube.com/watch?v=KWkCjPHf8xk",
+            "https://www.youtube.com/watch?v=riiL7Nk6hck",
+            "https://www.youtube.com/watch?v=opMoibhHytk",
+            "https://www.youtube.com/watch?v=tL-2vyIHleE",
+            "https://www.youtube.com/watch?v=Btdz_EF9dJQ",
+            "https://www.youtube.com/watch?v=MlTWmk0Rw4Y",
+            "https://www.youtube.com/watch?v=b_z7VzP1fJA",
+            "https://www.youtube.com/watch?v=-AOppddC_eM",
+            "https://www.youtube.com/watch?v=s_a6kSdirNQ",
+            "https://www.youtube.com/watch?v=QkfUL_SeVJI"
+        ],
+        "Kitab Tawheed": [
+            "[https://www.youtube.com/watch?v=PBsA_9fgFsA](https://www.youtube.com/watch?v=PBsA_9fgFsA\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=purLUe5UrEE](https://www.youtube.com/watch?v=purLUe5UrEE\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=WAo3hAEEXFM](https://www.youtube.com/watch?v=WAo3hAEEXFM\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=eybakEbYss0](https://www.youtube.com/watch?v=eybakEbYss0\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=Td-XUci0LBU](https://www.youtube.com/watch?v=Td-XUci0LBU\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=jJj0vzhk9aM](https://www.youtube.com/watch?v=jJj0vzhk9aM\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=CYKSVLdCt8c](https://www.youtube.com/watch?v=CYKSVLdCt8c\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=SIerwQOx5Ns](https://www.youtube.com/watch?v=SIerwQOx5Ns\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=ZAqcyPlFSdE](https://www.youtube.com/watch?v=ZAqcyPlFSdE\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=jMiVo0PeebA](https://www.youtube.com/watch?v=jMiVo0PeebA\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=2voAzDlewYA](https://www.youtube.com/watch?v=2voAzDlewYA\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=U8L2sV2PqFQ](https://www.youtube.com/watch?v=U8L2sV2PqFQ\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=AAm7q6XYaOI](https://www.youtube.com/watch?v=AAm7q6XYaOI\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=4oH5DBL-w_4](https://www.youtube.com/watch?v=4oH5DBL-w_4\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=S7V06XujXvQ](https://www.youtube.com/watch?v=S7V06XujXvQ\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=\\_HqXeiKAE4Q](https://www.youtube.com/watch?v=_HqXeiKAE4Q\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=j5XKC5fGuVw](https://www.youtube.com/watch?v=j5XKC5fGuVw\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=B4Yy1BZ0URQ](https://www.youtube.com/watch?v=B4Yy1BZ0URQ\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=UtTgA5MotYA](https://www.youtube.com/watch?v=UtTgA5MotYA\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=OTJTUpzwooY](https://www.youtube.com/watch?v=OTJTUpzwooY\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=ahMEmkyqtkE](https://www.youtube.com/watch?v=ahMEmkyqtkE\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=HLWMvOJp4xA](https://www.youtube.com/watch?v=HLWMvOJp4xA\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=JzD1o5D6Ka0](https://www.youtube.com/watch?v=JzD1o5D6Ka0\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=DCRCCRyefMk](https://www.youtube.com/watch?v=DCRCCRyefMk\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=SplqMXYV6KA](https://www.youtube.com/watch?v=SplqMXYV6KA\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=prtB4LeDo0c](https://www.youtube.com/watch?v=prtB4LeDo0c\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=Vlf-mGZQagk](https://www.youtube.com/watch?v=Vlf-mGZQagk\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=sVw8wOvNSJo](https://www.youtube.com/watch?v=sVw8wOvNSJo\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=zwvwef53j4k](https://www.youtube.com/watch?v=zwvwef53j4k\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=jb94fLyg9H8](https://www.youtube.com/watch?v=jb94fLyg9H8\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=vi4Qis7nZbU](https://www.youtube.com/watch?v=vi4Qis7nZbU\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=9XCNK0U8y5k](https://www.youtube.com/watch?v=9XCNK0U8y5k\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=wACa21Gr5_s](https://www.youtube.com/watch?v=wACa21Gr5_s\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=2v0v9nYAIBA](https://www.youtube.com/watch?v=2v0v9nYAIBA\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=2YzGZe4xqxU](https://www.youtube.com/watch?v=2YzGZe4xqxU\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=6xp8jcAVRTA](https://www.youtube.com/watch?v=6xp8jcAVRTA\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=iEDbXzfxZwQ](https://www.youtube.com/watch?v=iEDbXzfxZwQ\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=1LsE-08ymng](https://www.youtube.com/watch?v=1LsE-08ymng\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=HwTS2xjauuA](https://www.youtube.com/watch?v=HwTS2xjauuA\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=AAzG0FrpmPQ](https://www.youtube.com/watch?v=AAzG0FrpmPQ\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=e4ojgXRoS_Y](https://www.youtube.com/watch?v=e4ojgXRoS_Y\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=PbBmdFOiQ0c](https://www.youtube.com/watch?v=PbBmdFOiQ0c\\&utm_source=chatgpt.com)",
+            "[https://www.youtube.com/watch?v=grHA53RsbbM](https://www.youtube.com/watch?v=grHA53RsbbM\\&utm_source=chatgpt.com)"
+        ]
     },
-    "q5l-70I7c78": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "9wDWFSBXeQk": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "n6bjn6zUvFg": {
-        "completed": true,
-        "saved_seconds": 1080
-    },
-    "hdTQ4SybNvU": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "DNIsYMGxDbA": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "1bi-RJxOGQA": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "O4KKYFHc5SA": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "X3U-76LsL3U": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "azmncdG97Mw": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "51uM4R5qc5E": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "iSB9RDi4uIU": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "HafIZaCXZbI": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "itEaZjuQinY": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "-KMrPpVlbPg": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "knzFtrf-V-g": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "cq2XjmhA_rE": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "qHZWRuDmZv0": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "nj9APT5TqZ0": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "uNXTGXNcyk8": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "zwcnV1a0AmQ": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "k24MSOXVQCQ": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "GkQLX8Ujo2w": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "YArSPGGT_rI": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "peMZ8vAK7jc": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "T6o8qDrdUW4": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "1ldUSS1EP3U": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "SUVGB9gsHuY": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "EVmyY6ivg1o": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "luief3hRs_M": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "JcZl5djHvLU": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "FoNty1BD1IY": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "Fvc_JkFYuyA": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "Jd7Zw4rRHLE": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "KWkCjPHf8xk": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "riiL7Nk6hck": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "opMoibhHytk": {
-        "completed": true,
-        "saved_seconds": 0
-    },
-    "tL-2vyIHleE": {
-        "completed": false,
-        "saved_seconds": 0
-    },
-    "Btdz_EF9dJQ": {
-        "completed": false,
-        "saved_seconds": 0
-    },
-    "MlTWmk0Rw4Y": {
-        "completed": false,
-        "saved_seconds": 0
-    },
-    "b_z7VzP1fJA": {
-        "completed": false,
-        "saved_seconds": 0
-    },
-    "-AOppddC_eM": {
-        "completed": false,
-        "saved_seconds": 0
-    },
-    "s_a6kSdirNQ": {
-        "completed": false,
-        "saved_seconds": 0
-    },
-    "QkfUL_SeVJI": {
-        "completed": false,
-        "saved_seconds": 0
+    "progress": {
+        "Ivt1izdDLiM": {
+            "completed": true,
+            "saved_seconds": 960
+        },
+        "q5l-70I7c78": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "9wDWFSBXeQk": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "n6bjn6zUvFg": {
+            "completed": true,
+            "saved_seconds": 1080
+        },
+        "hdTQ4SybNvU": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "DNIsYMGxDbA": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "1bi-RJxOGQA": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "O4KKYFHc5SA": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "X3U-76LsL3U": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "azmncdG97Mw": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "51uM4R5qc5E": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "iSB9RDi4uIU": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "HafIZaCXZbI": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "itEaZjuQinY": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "-KMrPpVlbPg": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "knzFtrf-V-g": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "cq2XjmhA_rE": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "qHZWRuDmZv0": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "nj9APT5TqZ0": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "uNXTGXNcyk8": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "zwcnV1a0AmQ": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "k24MSOXVQCQ": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "GkQLX8Ujo2w": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "YArSPGGT_rI": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "peMZ8vAK7jc": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "T6o8qDrdUW4": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "1ldUSS1EP3U": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "SUVGB9gsHuY": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "EVmyY6ivg1o": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "luief3hRs_M": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "JcZl5djHvLU": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "FoNty1BD1IY": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "Fvc_JkFYuyA": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "Jd7Zw4rRHLE": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "KWkCjPHf8xk": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "riiL7Nk6hck": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "opMoibhHytk": {
+            "completed": true,
+            "saved_seconds": 0
+        },
+        "tL-2vyIHleE": {
+            "completed": false,
+            "saved_seconds": 0
+        },
+        "Btdz_EF9dJQ": {
+            "completed": false,
+            "saved_seconds": 0
+        },
+        "MlTWmk0Rw4Y": {
+            "completed": false,
+            "saved_seconds": 0
+        },
+        "b_z7VzP1fJA": {
+            "completed": false,
+            "saved_seconds": 0
+        },
+        "-AOppddC_eM": {
+            "completed": false,
+            "saved_seconds": 0
+        },
+        "s_a6kSdirNQ": {
+            "completed": false,
+            "saved_seconds": 0
+        },
+        "QkfUL_SeVJI": {
+            "completed": false,
+            "saved_seconds": 0
+        }
     }
 }
